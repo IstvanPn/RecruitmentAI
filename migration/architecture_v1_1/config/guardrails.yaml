@@ -1,0 +1,39 @@
+governance:
+  owner_is_ultimate_authority: true
+  owner_approval_required_for_external_application_submission: true
+  application_approval_scope: individual_application
+  blanket_application_submission_approval: false
+
+management_assistant:
+  separate_control_plane: true
+  operational_hierarchy_member: false
+  permissions:
+    manage_agent_configurations: true
+    draft_instruction_changes: true
+    test_instruction_changes: true
+    propose_agents_and_departments: true
+    support_configuration_administration: true
+    present_governance_information: true
+    support_version_history_and_rollback: true
+    independently_publish_owner_controlled_changes: false
+    change_own_permissions: false
+    rewrite_own_protected_guardrails: false
+    change_api_credentials: false
+    change_spending_limits: false
+    make_chief_recruitment_decisions: false
+
+application_agent:
+  may_prepare_application_materials: true
+  may_submit_externally_without_owner_approval: false
+  approval_required_for_each_external_submission: true
+
+pending_owner_decisions:
+  per_agent_read_write_permissions: null
+  api_budget_and_token_limits: null
+  security_implementation_details: null
+  audit_and_retention_rules: null
+  emergency_shutdown_and_recovery_procedure: null
+
+implementation_warning: >
+  This YAML is a declarative policy record. It does not itself enforce permissions.
+  Enforcement must be implemented and tested in application code before live use.

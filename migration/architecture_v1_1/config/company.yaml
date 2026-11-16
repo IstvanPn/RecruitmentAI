@@ -1,0 +1,38 @@
+company:
+  name: "AI Recruitment Company"
+  version: "1.1"
+  architecture_register: "AI Recruitment Company — Authoritative Architecture Register"
+  architecture_register_date: "2026-11-16"
+  migration_status: "architecture_baseline"
+  owner_controlled: true
+
+architecture:
+  layers:
+    - id: owner_governance
+      name: "Owner and governance layer"
+      status: confirmed
+      authority: "Ultimate human authority; approvals, security and governance"
+    - id: management_control_plane
+      name: "Management control plane"
+      status: confirmed
+      authority: "Separate owner-facing AI Management Assistant"
+    - id: operational_company
+      name: "Operational company"
+      status: confirmed
+      authority: "Chief-led recruitment operations, six core agents, separate departments/workflows and Venture Lab"
+
+operating_principles:
+  - "The Company Owner retains ultimate human authority."
+  - "The AI Management Assistant is a separate owner-facing control plane, not part of the recruitment hierarchy."
+  - "The Chief Agent retains executive recruitment authority and final recruitment decisions."
+  - "Specialist agents provide analysis and support the Chief Agent."
+  - "Every external job application submission requires individual owner approval."
+  - "Standard Job Hunt and Direct-to-Company Opportunity Intelligence are separate departments/workflows, not additional core agents."
+  - "Venture Lab is a separate business workstream."
+  - "Python scheduling must be configured independently; existing ChatGPT schedules are historical references only."
+
+implementation:
+  ai_provider: "openai"
+  interface: "streamlit"
+  database: "sqlite"
+  note: "These are implementation choices in the current project plan, not all decisions specified by the architecture register."

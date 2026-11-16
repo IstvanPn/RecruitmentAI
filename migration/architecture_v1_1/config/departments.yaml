@@ -1,0 +1,44 @@
+departments:
+  - id: standard_job_hunt
+    name: "Standard Job Hunt"
+    type: department_workflow
+    status: confirmed
+    discovery_methods:
+      - "Conventional job boards"
+      - "Reputable vacancy listings"
+    destination: "Shared opportunity pool"
+    downstream_agents:
+      - opportunity_analyst
+      - recruiter_analyst
+      - chief
+    separate_daily_report_section: pending_detail
+
+  - id: direct_to_company_opportunity_intelligence
+    name: "Direct-to-Company Opportunity Intelligence"
+    type: department_workflow
+    status: confirmed
+    discovery_methods:
+      - "Company websites"
+      - "Official careers pages"
+      - "Public hiring signals"
+      - "Credible word of mouth"
+    destination: "Shared opportunity pool"
+    downstream_agents:
+      - opportunity_analyst
+      - recruiter_analyst
+      - chief
+    independent_discovery_rules: confirmed
+    separate_daily_report_section: confirmed
+
+venture_lab:
+  name: "Venture Lab"
+  type: separate_business_workstream
+  status: confirmed
+  functions:
+    - id: venture_lab_discovery
+      name: "Venture Lab Discovery"
+      status: confirmed
+    - id: venture_operations
+      name: "Venture Operations"
+      status: conditional
+      activation_threshold: pending_owner_decision

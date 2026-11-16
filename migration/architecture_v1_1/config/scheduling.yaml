@@ -1,0 +1,44 @@
+scheduling:
+  execution_owner: "Python application"
+  inherit_existing_chatgpt_schedules: false
+  status: "requires_new_configuration"
+
+historical_schedule_names:
+  - "Daily Job & Direct Company Hunt"
+  - "Weekly Recruitment Feedback"
+  - "Daily Venture Lab Discovery"
+  - "Paused Weekly Recruitment Report"
+
+new_schedules:
+  standard_job_hunt:
+    enabled: false
+    frequency: null
+    time: null
+    timezone: "Africa/Johannesburg"
+    status: pending_owner_decision
+  direct_to_company_opportunity_intelligence:
+    enabled: false
+    frequency: null
+    time: null
+    timezone: "Africa/Johannesburg"
+    status: pending_owner_decision
+  recruitment_feedback:
+    enabled: false
+    frequency: null
+    time: null
+    timezone: "Africa/Johannesburg"
+    status: pending_owner_decision
+  weekly_recruitment_reporting:
+    enabled: false
+    frequency: null
+    time: null
+    timezone: "Africa/Johannesburg"
+    status: pending_owner_decision
+  venture_lab_discovery:
+    enabled: false
+    frequency: null
+    time: null
+    timezone: "Africa/Johannesburg"
+    status: pending_owner_decision
+
+note: "No new schedule times or frequencies have been approved."

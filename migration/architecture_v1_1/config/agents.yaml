@@ -1,0 +1,82 @@
+# Agent IDs below are provisional technical slugs.
+# The architecture register explicitly lists exact agent identifiers as outstanding.
+agents:
+  - id: chief
+    name: "Chief Agent"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Strategy, coordination and final recruitment decisions"
+    reports_to: company_owner
+    direct_reports:
+      - opportunity_analyst
+      - recruiter_analyst
+      - application_agent
+      - interview_coach
+      - outcomes_analyst
+    decision_authority: "Executive recruitment authority; final recruitment decisions"
+
+  - id: opportunity_analyst
+    name: "Opportunity Analyst"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Role suitability, salary, fit and eligibility analysis"
+    reports_to: chief
+
+  - id: recruiter_analyst
+    name: "Recruiter Analyst"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Recruiter perspective, positioning and interview likelihood"
+    reports_to: chief
+
+  - id: application_agent
+    name: "Application Agent"
+    aliases:
+      - "Application & CV Department"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Tailored CVs, cover letters and application answers"
+    reports_to: chief
+    external_submission_requires_individual_owner_approval: true
+
+  - id: interview_coach
+    name: "Interview Coach"
+    aliases:
+      - "Interview Readiness Department"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Interview preparation after an interview is secured"
+    reports_to: chief
+
+  - id: outcomes_analyst
+    name: "Outcomes Analyst"
+    aliases:
+      - "Outcomes & Recruitment Intelligence"
+    layer: operational_company
+    type: core_recruitment_agent
+    status: confirmed
+    primary_responsibility: "Application tracking, outcomes and continuous improvement"
+    reports_to: chief
+
+management_control_plane:
+  id: management_assistant
+  name: "AI Management Assistant"
+  status: confirmed
+  reports_to: company_owner
+  operational_hierarchy_member: false
+  primary_responsibility: "Owner-facing configuration, governance administration and approved management workflows"
+  restrictions:
+    - "Cannot change its own permissions."
+    - "Cannot rewrite its own protected guardrails."
+    - "Cannot independently publish owner-controlled changes."
+    - "Cannot change API credentials or spending limits."
+    - "Cannot make recruitment decisions on behalf of the Chief Agent."
+
+identifier_status:
+  exact_agent_identifiers: pending_owner_decision
+  note: "The IDs in this file are provisional implementation slugs pending owner confirmation."

@@ -1,0 +1,53 @@
+# The architecture register says original recruitment thresholds and
+# departmental responsibilities remain unchanged, but does not reproduce
+# their complete values. The following are carried forward from prior
+# recruitment planning context and must be validated against original rules.
+
+status: known_baseline_needs_validation
+
+salary:
+  preferred_minimum_monthly_zar: 65000
+  secondary_range_monthly_zar:
+    minimum: 55000
+    maximum: 64999
+    condition: "Consider only with compelling justification"
+  no_salary_disclosure:
+    action: "Research salary evidence; do not automatically HOLD solely because salary is undisclosed"
+
+suitability:
+  target_threshold_percent: 75
+  preferred_threshold_percent: 80
+  note: "Confirm exact scoring and threshold logic from the original approved rules."
+
+daily_targets:
+  minimum_apply_quality_opportunities: 6
+  ideal_apply_quality_opportunities: 10
+  note: "Confirm whether this is a discovery target, Chief-approved APPLY target, or another operational measure."
+
+working_hours:
+  preferred: "08:00-17:00 South Africa"
+  acceptable_approximate_window: "05:00/06:00-18:00 CAT"
+  avoid: "Unsuitable US-hours or late South African working hours"
+
+international:
+  relocation_package_required_for_family: true
+  priority_countries:
+    - Italy
+    - Morocco
+    - Canada
+
+decision_labels:
+  - APPLY
+  - HOLD
+  - SKIP
+
+mandatory_controls:
+  vacancy_must_be_verified_live: true
+  external_application_requires_individual_owner_approval: true
+
+unresolved_detail:
+  - "Full suitability scoring rubric and weighting"
+  - "Complete country, language and employment eligibility exclusions"
+  - "Full vacancy source quality rules and freshness windows"
+  - "Complete salary research methodology"
+  - "Exact definition and measurement of daily targets"
