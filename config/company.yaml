@@ -1,0 +1,23 @@
+
+company:
+  name: "AI Recruitment Company"
+  version: "0.1.0"
+  environment: "development"
+  owner_controlled: true
+
+governance:
+  approval_required_for_publishing: true
+  owner_only_guardrail_changes: true
+  management_assistant_enabled: false
+
+architecture:
+  ai_provider: "openai"
+  interface: "streamlit"
+  database: "sqlite"
+
+operating_principles:
+  - "Chief Agent retains final decision authority"
+  - "Specialist agents provide independent assessments"
+  - "All applications require human approval"
+  - "Company configurations are version controlled"
+  - "Sensitive information must be protected"

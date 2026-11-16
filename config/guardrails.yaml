@@ -1,0 +1,26 @@
+
+management_assistant:
+  enabled: false
+
+  permissions:
+    read_company_data: true
+    analyse_agents: true
+    suggest_changes: true
+    draft_instructions: true
+    edit_drafts: true
+
+    publish_changes: false
+    restructure_departments: false
+    modify_recruitment_rules: false
+    modify_guardrails: false
+    access_api_credentials: false
+    delete_company_records: false
+
+  approvals:
+    require_owner_approval: true
+    require_confirmation_before_publishing: true
+
+  restrictions:
+    may_modify_own_permissions: false
+    may_modify_own_guardrails: false
+    may_access_secrets: false

@@ -1,0 +1,37 @@
+
+agents:
+  - id: chief
+    name: Chief Agent
+    enabled: true
+    role: strategic_authority
+    reports_to: null
+
+  - id: opportunity_analyst
+    name: Opportunity Analyst
+    enabled: true
+    role: opportunity_discovery_and_fit
+    reports_to: chief
+
+  - id: recruiter_analyst
+    name: Recruiter Analyst
+    enabled: true
+    role: hiring_assessment
+    reports_to: chief
+
+  - id: application_agent
+    name: Application Agent
+    enabled: true
+    role: applications_and_documents
+    reports_to: chief
+
+  - id: interview_coach
+    name: Interview Coach
+    enabled: true
+    role: interview_preparation
+    reports_to: chief
+
+  - id: outcomes_analyst
+    name: Outcomes Analyst
+    enabled: true
+    role: outcomes_and_learning
+    reports_to: chief
