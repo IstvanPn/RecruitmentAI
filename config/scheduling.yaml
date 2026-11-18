@@ -1,0 +1,15 @@
+status: new Python schedules required; no new times or frequencies approved
+inherit_chatgpt_automation_schedules: false
+workflows_requiring_independent_configuration:
+- Standard Job Hunt
+- Direct-to-Company Opportunity Intelligence
+- Combined or separate reporting workflows (to be determined)
+- Recruitment feedback
+- Venture Lab Discovery
+- Weekly recruitment reporting (if retained)
+historical_schedule_references:
+- Daily Job & Direct Company Hunt
+- Weekly Recruitment Feedback
+- Daily Venture Lab Discovery
+- Paused Weekly Recruitment Report
+rule: Historical ChatGPT schedules are references only and must not be automatically activated in Python.

@@ -1,39 +1,87 @@
 
 from pathlib import Path
-import yaml
 import sys
+import yaml
 
-CONFIG_DIR = Path("migration/architecture_v1_1/config")
+BASE_DIR = Path(__file__).resolve().parent.parent
+CONFIG_DIR = BASE_DIR / "config"
 
-def validate_yaml_files():
-    files = sorted(CONFIG_DIR.glob("*.yaml"))
+REQUIRED_FILES = [
+    "agents.yaml",
+    "company.yaml",
+    "departments.yaml",
+    "guardrails.yaml",
+    "recruitment_rules.yaml",
+    "scheduling.yaml",
+]
 
-    if not files:
-        print("ERROR: No YAML files found.")
-        sys.exit(1)
 
-    failed = False
+def main():
+    errors = []
+    loaded = {}
 
-    for file in files:
-        print(f"\nChecking: {file.name}")
+    print("AI RECRUITMENT COMPANY")
+    print("CONFIGURATION VALIDATION")
+    print("=" * 45)
+
+    for filename in REQUIRED_FILES:
+        path = CONFIG_DIR / filename
 
         try:
-            with file.open("r", encoding="utf-8") as f:
-                data = yaml.safe_load(f)
+            with path.open("r", encoding="utf-8") as file:
+                data = yaml.safe_load(file)
 
             if not isinstance(data, dict):
-                raise ValueError("Expected a YAML dictionary at the root.")
+                raise ValueError("Expected YAML dictionary.")
 
-            print("  PASS: Valid YAML")
+            loaded[filename] = data
+            print(f"PASS: {filename}")
+
         except Exception as error:
-            failed = True
-            print(f"  FAIL: {error}")
+            errors.append(f"{filename}: {error}")
+            print(f"FAIL: {filename}: {error}")
 
-    if failed:
-        print("\nValidation failed. Fix the errors before continuing.")
-        sys.exit(1)
+    if errors:
+        print("\nVALIDATION FAILED")
+        for error in errors:
+            print(error)
+        return 1
 
-    print("\nAll YAML files passed syntax validation.")
+    agents = loaded["agents.yaml"].get("agents", [])
+
+    if len(agents) != 6:
+        errors.append(
+            f"Expected 6 core agents, found {len(agents)}."
+        )
+
+    numbers = [agent.get("number") for agent in agents]
+    identifiers = [agent.get("id") for agent in agents]
+
+    if sorted(numbers) != [1, 2, 3, 4, 5, 6]:
+        errors.append("Agent numbering must be 1 through 6.")
+
+    if len(set(identifiers)) != len(identifiers):
+        errors.append("Duplicate agent identifiers found.")
+
+    if any(
+        not agent.get("name")
+        or not agent.get("primary_responsibility")
+        for agent in agents
+    ):
+        errors.append("An agent is missing required information.")
+
+    if errors:
+        print("\nVALIDATION FAILED")
+        for error in errors:
+            print(f"ERROR: {error}")
+        return 1
+
+    print("\nPASS: Six-agent architecture confirmed.")
+    print("PASS: All required configuration files loaded.")
+    print("\nCONFIGURATION VALIDATION SUCCESSFUL.")
+
+    return 0
+
 
 if __name__ == "__main__":
-    validate_yaml_files()
+    sys.exit(main())

@@ -1,0 +1,16 @@
+status: partial; preserve previously approved recruitment thresholds and departmental responsibilities
+decision_authority: Chief Agent
+decision_labels:
+- APPLY
+- HOLD
+- SKIP
+application_workflow:
+- Chief Agent makes the APPLY decision.
+- Application Agent prepares application materials.
+- Completed application is presented to the Company Owner.
+- External submission occurs only after individual owner approval.
+- Confirmed submission is recorded only after successful submission.
+- Outcomes Analyst tracks the application outcome.
+critical_distinction: An APPLY decision is not permission to submit an application.
+original_thresholds: Retain existing approved recruitment thresholds unchanged; detailed values must be
+  carried forward from the authoritative original rules rather than reconstructed or guessed.

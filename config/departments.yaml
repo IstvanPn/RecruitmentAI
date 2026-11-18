@@ -1,0 +1,28 @@
+career_income:
+  name: Career & Income
+  workflows:
+  - id: standard_job_hunt
+    name: Standard Job Hunt
+    discovery_method: Conventional job boards and reputable vacancy listings
+    destination: shared_opportunity_pool
+  - id: direct_to_company_intelligence
+    name: Direct-to-Company Opportunity Intelligence
+    discovery_method: Company websites, official careers pages, public hiring signals and credible word
+      of mouth
+    destination: shared_opportunity_pool
+    reporting: Retains an independent discovery process and separate daily report section
+  downstream_flow:
+  - Opportunity Analyst
+  - Recruiter Analyst
+  - Chief Agent
+venture_lab:
+  name: Venture Lab
+  workflows:
+  - id: venture_lab_discovery
+    name: Venture Lab Discovery
+  - id: venture_operations
+    name: Venture Operations
+    activation: conditional
+    traction_threshold: unresolved; do not invent
+classification_rule: Scouting departments/workflows are not additional core agents. They may contain specialist
+  agents, but those specialists do not automatically join the six-agent core.

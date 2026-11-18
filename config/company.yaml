@@ -1,23 +1,53 @@
-
-company:
-  name: "AI Recruitment Company"
-  version: "0.1.0"
-  environment: "development"
-  owner_controlled: true
-
-governance:
-  approval_required_for_publishing: true
-  owner_only_guardrail_changes: true
-  management_assistant_enabled: false
-
-architecture:
-  ai_provider: "openai"
-  interface: "streamlit"
-  database: "sqlite"
-
-operating_principles:
-  - "Chief Agent retains final decision authority"
-  - "Specialist agents provide independent assessments"
-  - "All applications require human approval"
-  - "Company configurations are version controlled"
-  - "Sensitive information must be protected"
+metadata:
+  name: AI Recruitment Company
+  architecture_version: '1.1'
+  effective_date: '2026-11-16'
+  status: owner-approved architecture baseline
+  source: Owner-provided authoritative architecture register
+authority_layers:
+- id: owner_governance
+  name: Owner and Governance Layer
+  authority: Ultimate human authority
+  responsibilities:
+  - approvals
+  - security
+  - governance
+- id: management_control_plane
+  name: Management Control Plane
+  component: AI Management Assistant
+  reports_to: company_owner
+  operational_hierarchy_member: false
+  responsibilities:
+  - agent configuration
+  - proposed changes
+  - testing
+  - governance administration
+  - approval workflows
+- id: operational_company
+  name: Operational Company
+  executive_authority: Chief Agent
+  responsibilities:
+  - recruitment strategy
+  - final recruitment decisions
+  - specialist coordination
+  - strategic intelligence
+operational_workstreams:
+- id: career_income
+  name: Career & Income
+  type: departmental_workflows
+  workflows:
+  - standard_job_hunt
+  - direct_to_company_intelligence
+- id: venture_lab
+  name: Venture Lab
+  type: separate_business_workstream
+  workflows:
+  - venture_lab_discovery
+  - venture_operations
+  venture_operations_status: conditional
+package_version: '1.3'
+latest_update: '2026-11-17'
+authoritative_sources:
+- Owner-approved Architecture Register v1.1 dated 16 November 2026
+- Owner-supplied latest Agent 6 — Outcomes Analyst specification dated 17 November
+  2026

@@ -1,26 +1,32 @@
-
+status: owner-approved application governance requirements plus explicitly unresolved controls
+owner_authority: The Company Owner retains ultimate human authority.
 management_assistant:
-  enabled: false
-
-  permissions:
-    read_company_data: true
-    analyse_agents: true
-    suggest_changes: true
-    draft_instructions: true
-    edit_drafts: true
-
-    publish_changes: false
-    restructure_departments: false
-    modify_recruitment_rules: false
-    modify_guardrails: false
-    access_api_credentials: false
-    delete_company_records: false
-
-  approvals:
-    require_owner_approval: true
-    require_confirmation_before_publishing: true
-
-  restrictions:
-    may_modify_own_permissions: false
-    may_modify_own_guardrails: false
-    may_access_secrets: false
+  separate_owner_facing_control_plane: true
+  may:
+  - manage agent configurations
+  - draft and test instruction changes
+  - propose agents and departments
+  - support configuration administration
+  - manage approved configuration workflows
+  - present governance and permission information
+  - support version history and rollback
+  must_not:
+  - change its own permissions
+  - rewrite its own protected guardrails
+  - independently publish owner-controlled changes
+  - change API credentials or spending limits
+  - make recruitment decisions on behalf of the Chief Agent
+external_application_submission:
+  requires_individual_owner_approval: true
+  approval_scope: specific individual application
+  blanket_approval_permitted: false
+  apply_decision_is_submission_permission: false
+  application_agent_may_prepare_materials: true
+unresolved_controls:
+- Per-agent read/write permissions
+- API budget and token limits
+- Security implementation details
+- Audit and retention rules
+- Emergency shutdown and recovery procedure
+- Venture Operations traction threshold
+important: These are application-level business governance requirements, not OpenAI internal platform guardrails. Do not attempt to migrate or reproduce OpenAI internal safety policies. Do not infer or invent unresolved permissions, limits, security controls or thresholds.

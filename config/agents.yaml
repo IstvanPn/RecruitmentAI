@@ -1,37 +1,45 @@
-
+core_agent_count: 6
 agents:
-  - id: chief
-    name: Chief Agent
-    enabled: true
-    role: strategic_authority
-    reports_to: null
-
-  - id: opportunity_analyst
-    name: Opportunity Analyst
-    enabled: true
-    role: opportunity_discovery_and_fit
-    reports_to: chief
-
-  - id: recruiter_analyst
-    name: Recruiter Analyst
-    enabled: true
-    role: hiring_assessment
-    reports_to: chief
-
-  - id: application_agent
-    name: Application Agent
-    enabled: true
-    role: applications_and_documents
-    reports_to: chief
-
-  - id: interview_coach
-    name: Interview Coach
-    enabled: true
-    role: interview_preparation
-    reports_to: chief
-
-  - id: outcomes_analyst
-    name: Outcomes Analyst
-    enabled: true
-    role: outcomes_and_learning
-    reports_to: chief
+- id: chief_agent
+  name: Chief Agent
+  number: 1
+  primary_responsibility: Strategy, coordination and final recruitment decisions
+  aliases: []
+- id: opportunity_analyst
+  name: Opportunity Analyst
+  number: 2
+  primary_responsibility: Role suitability, salary, fit and eligibility analysis
+  aliases: []
+- id: recruiter_analyst
+  name: Recruiter Analyst
+  number: 3
+  primary_responsibility: Recruiter perspective, positioning and interview likelihood
+  aliases: []
+- id: application_agent
+  name: Application Agent
+  number: 4
+  primary_responsibility: Tailored CVs, cover letters and application answers
+  aliases:
+  - Application & CV Department
+- id: interview_coach
+  name: Interview Coach
+  number: 5
+  primary_responsibility: Interview preparation after an interview is secured
+  aliases:
+  - Interview Readiness Department
+- id: outcomes_analyst
+  name: Outcomes Analyst
+  number: 6
+  primary_responsibility: Application tracking, outcomes and continuous improvement
+  aliases:
+  - Outcomes & Recruitment Intelligence
+  instruction_source: Owner-supplied latest Agent 6 specification (17 November 2026)
+  instruction_status: current specification incorporated; implementation details remain
+    partially unresolved
+notes:
+- The six listed agents form the core recruitment agent layer.
+- Operational aliases do not create additional agents.
+- Scouting workflow specialists, if introduced, do not automatically become core agents.
+detailed_agent_instructions_status: Agent 6 current specification incorporated as
+  authoritative; full original prompts for Agents 1–5 remain unavailable
+package_version: '1.3'
