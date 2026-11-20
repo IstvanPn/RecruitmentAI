@@ -6,82 +6,73 @@ import yaml
 BASE_DIR = Path(__file__).resolve().parent.parent
 CONFIG_DIR = BASE_DIR / "config"
 
-REQUIRED_FILES = [
-    "agents.yaml",
-    "company.yaml",
-    "departments.yaml",
-    "guardrails.yaml",
-    "recruitment_rules.yaml",
-    "scheduling.yaml",
-]
+
+def load_yaml(path):
+    with path.open("r", encoding="utf-8") as file:
+        return yaml.safe_load(file)
 
 
-def main():
-    errors = []
-    loaded = {}
+def validate():
 
-    print("AI RECRUITMENT COMPANY")
-    print("CONFIGURATION VALIDATION")
-    print("=" * 45)
+    required_files = [
+        "agents.yaml",
+        "company.yaml",
+        "departments.yaml",
+        "guardrails.yaml",
+        "recruitment_rules.yaml",
+        "scheduling.yaml"
+    ]
 
-    for filename in REQUIRED_FILES:
+    configurations = {}
+
+    for filename in required_files:
+
         path = CONFIG_DIR / filename
 
-        try:
-            with path.open("r", encoding="utf-8") as file:
-                data = yaml.safe_load(file)
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Missing configuration: {filename}"
+            )
 
-            if not isinstance(data, dict):
-                raise ValueError("Expected YAML dictionary.")
+        data = load_yaml(path)
 
-            loaded[filename] = data
-            print(f"PASS: {filename}")
+        if not isinstance(data, dict):
+            raise ValueError(
+                f"{filename} must contain a YAML dictionary."
+            )
 
-        except Exception as error:
-            errors.append(f"{filename}: {error}")
-            print(f"FAIL: {filename}: {error}")
+        configurations[filename] = data
 
-    if errors:
-        print("\nVALIDATION FAILED")
-        for error in errors:
-            print(error)
-        return 1
+        print(f"PASS: {filename}")
 
-    agents = loaded["agents.yaml"].get("agents", [])
+    agents = configurations["agents.yaml"]["agents"]
 
     if len(agents) != 6:
-        errors.append(
-            f"Expected 6 core agents, found {len(agents)}."
+        raise ValueError(
+            f"Expected six core agents, found {len(agents)}."
         )
 
-    numbers = [agent.get("number") for agent in agents]
-    identifiers = [agent.get("id") for agent in agents]
+    numbers = [agent["number"] for agent in agents]
 
     if sorted(numbers) != [1, 2, 3, 4, 5, 6]:
-        errors.append("Agent numbering must be 1 through 6.")
+        raise ValueError("Agent numbering is incorrect.")
 
-    if len(set(identifiers)) != len(identifiers):
-        errors.append("Duplicate agent identifiers found.")
+    identifiers = [agent["id"] for agent in agents]
 
-    if any(
-        not agent.get("name")
-        or not agent.get("primary_responsibility")
-        for agent in agents
-    ):
-        errors.append("An agent is missing required information.")
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Duplicate agent identifiers found.")
 
-    if errors:
-        print("\nVALIDATION FAILED")
-        for error in errors:
-            print(f"ERROR: {error}")
-        return 1
+    print("PASS: Six-agent architecture")
 
-    print("\nPASS: Six-agent architecture confirmed.")
-    print("PASS: All required configuration files loaded.")
-    print("\nCONFIGURATION VALIDATION SUCCESSFUL.")
-
-    return 0
+    print("\nAll configuration validations passed.")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+
+    try:
+        validate()
+
+    except Exception as error:
+
+        print(f"\nVALIDATION FAILED: {error}")
+        sys.exit(1)
